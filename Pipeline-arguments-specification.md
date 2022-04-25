@@ -12,8 +12,9 @@ So if we take a look at a very simple pipeline file, we can add `args` object th
 ```
 args:
   - name: someId
-    type: string
-    required: true
+    schema:
+      type:
+        string
 jobs:
   - name: Docker pull example (with rollback)
     script:
@@ -35,27 +36,16 @@ There is many usecases for arguments, it can be simple strings with little or no
 
 We shall cover both extremes.
 
-First we do have a `type` attribute in argument declaration, which can be any primitive JSON type:
+To cover the first case you can simply omit `schema` attribute, the argument type will be automatically set to `string` 
 
-- "string"
-- "bool"
-- "number"
-- "array"
-- "object"
-
-This types will be validated by default to check it arguments are indeed of that type
-
-Optionally, you can use a `schema` attribute, which is a json schema (https://json-schema.org/) compatible validator backed by https://ajv.js.org
+If you need more customisation you can write a custom schema, which is a json schema (https://json-schema.org/) compatible validator backed by https://ajv.js.org
 
 Let's give an example:
 
 ```
 args:
   - name: someId
-    type: string
   - name: complexArgument
-    type: object
-    required: true
     schema:
       type: object,
       properties:
